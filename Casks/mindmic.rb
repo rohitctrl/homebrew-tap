@@ -1,10 +1,10 @@
 cask "mindmic" do
-  version "2.0.5"
-  sha256 "a640d7c5cda8c5d40697a25e28ab9f3f16bdd63d954808a6c7e3c9e012a7548f"
+  version "2.1.0"
+  sha256 "b9be6d835078c1c60c85f3de21a0408d027fb3f24492eaacbc2f69dd266855bf"
 
-  url "https://github.com/rohitctrl/mindmic.app/releases/download/v2.0.5/MindMic-2.0.5-unsigned.dmg"
-  name "MindMic"
-  desc "AI-powered voice transcription and enhancement"
+  url "https://github.com/rohitctrl/mindmic.app/releases/download/v#{version}/MindMic-#{version}.dmg"
+  name "Mindmic"
+  desc "Voice dictation that types in any app"
   homepage "https://github.com/rohitctrl/mindmic.app"
 
   depends_on arch: :arm64
@@ -14,17 +14,16 @@ cask "mindmic" do
 
   zap trash: [
     "~/Library/Application Support/com.rohitk.mindmic",
-    "~/Library/Preferences/com.rohitk.Mindmic.plist",
     "~/Library/Caches/com.rohitk.Mindmic",
+    "~/Library/Preferences/com.rohitk.Mindmic.plist",
     "~/Library/WebKit/com.rohitk.mindmic",
   ]
 
   caveats <<~EOS
-    MindMic is free and ad-hoc signed, without Apple notarization.
-    On first launch, open MindMic, then go to System Settings > Privacy & Security
-    and click Open Anyway. Grant microphone access when prompted.
+    Mindmic is not checked by Apple, so macOS stops it the first time:
+    1. Open Mindmic. macOS says it could not verify it. Click Done, not Move to Trash.
+    2. Open System Settings > Privacy & Security and click Open Anyway.
 
-    A "contains malware" or "damaged" message is not the expected approval prompt.
-    Report it at https://github.com/rohitctrl/mindmic.app/issues.
+    Coming from version 2.0.5 or older? Grant Mindmic its permissions once more.
   EOS
 end
