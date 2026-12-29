@@ -1,14 +1,14 @@
 # MindMic Homebrew tap
 
-Free voice transcription for Apple Silicon Macs (M1 or newer), macOS 14 or later.
+Voice dictation for Apple Silicon Macs (M1 or newer), macOS 14 or later.
 
 ```bash
 brew install --cask rohitctrl/tap/mindmic
 ```
 
 On first launch, open MindMic, then go to **System Settings > Privacy & Security > Open Anyway**.
-MindMic is ad-hoc signed and not notarized by Apple. Grant microphone access when prompted.
-A "contains malware" or "damaged" alert is not the expected approval prompt; report it.
+Click **Done** on the first warning, not Move to Trash. Apple has not checked MindMic, so this is normal. Grant microphone access when prompted.
+If macOS says something else, for example that the app is damaged, do not open it and report it.
 
 To upgrade, run `brew update` then `brew upgrade --cask rohitctrl/tap/mindmic`.
 If macOS moved an old copy to the Bin, use `brew reinstall --cask rohitctrl/tap/mindmic`.
